@@ -1,0 +1,16 @@
+# ROS2 / colcon build artifacts
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Runtime config (per-board, generated at runtime)
+/root/r5a_car.cfg
+r5a_car.cfg
+
+# Editor / OS
+*.swp
+.DS_Store

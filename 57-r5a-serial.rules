@@ -1,0 +1,6 @@
+# Stable symlinks for the R5A car serial devices, keyed by CH9102 serial number
+# so the ROS2 drivers never depend on /dev/ttyACM* enumeration order.
+# C30D chassis  -> serial 0002
+# LD14P lidar   -> serial 5749001331
+SUBSYSTEM=="tty", KERNEL=="ttyACM*", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d4", ENV{ID_SERIAL_SHORT}=="0002", SYMLINK+="ttyC30D", MODE="0666"
+SUBSYSTEM=="tty", KERNEL=="ttyACM*", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="55d4", ENV{ID_SERIAL_SHORT}=="5749001331", SYMLINK+="ttyLD14P", MODE="0666"

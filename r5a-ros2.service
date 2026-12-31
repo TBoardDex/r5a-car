@@ -1,0 +1,18 @@
+[Unit]
+Description=R5A ROS2 Car Stack (C30D + LD14P + Avoidance + Web)
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+Type=simple
+User=root
+ExecStartPre=/bin/bash -c "mkdir -p /root/r5a_car_ws/install/r5a_car/lib/r5a_car && for e in c30d_driver ld14p_driver avoidance web_bridge; do ln -sf /root/r5a_car_ws/install/r5a_car/bin/$e /root/r5a_car_ws/install/r5a_car/lib/r5a_car/$e; done; for e in [c]30d_driver [l]d14p_driver [a]voidance [w]eb_bridge; do pkill -9 -f '/root/r5a_car_ws/install/r5a_car/lib/r5a_car/'$e 2>/dev/null || true; done; sleep 0.3"
+ExecStart=/bin/bash -c "source /opt/ros/jazzy/setup.bash && source /root/r5a_car_ws/install/setup.bash && export AMENT_PREFIX_PATH=/root/r5a_car_ws/install/r5a_car:$AMENT_PREFIX_PATH && exec ros2 launch r5a_car r5a_car.launch.py"
+Restart=always
+RestartSec=3
+TimeoutStopSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
